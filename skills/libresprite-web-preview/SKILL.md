@@ -57,11 +57,17 @@ Sempre gere um `preview.html` junto ao script `<personagem>.js` contendo:
 
 ---
 
-## 4. Integração com o LibreSprite Portátil
+## 5. Integração com o LibreSprite Portátil (Camadas + Tags de Animação)
 - **Caminho do programa**: `D:\Programas\LibreSprite\libresprite.exe`.
-- **Fluxo recomendado (Sprite Sheet)**:
+- **Geração direta de projeto `.ase` (sem depender do `--batch` travar em comandos de UI)**:
+  - Use Node.js (`vm` + `zlib`) com o shim `window.app` para executar `<personagem>.js` e gravar diretamente o binário `.ase` (`0xA5E0`) mantendo:
+    1. **Camadas separadas** (`Personagem`, `Arma_*`, `Efeitos_VFX` via chunk `0x2004`).
+    2. **Tags de animação** (`0x2018`, ex.: `Caminhada`, `Corrida`, `Ataque`, `Especial_VFX`, `Transformacao`) no arquivo principal `<personagem>.ase`.
+    3. **Arquivos individuais por animação** em `D:\Projetos\2D\<Nome_Do_Projeto>\animacoes\*.ase`, cada um mantendo as 3 camadas separadas.
+  - Valide sempre com `libresprite.exe --batch --list-layers --list-tags <arquivo>.ase`.
+- **Fluxo via Sprite Sheet PNG (alternativo)**:
   1. Baixe o Sprite Sheet PNG pelo botão **Baixar Sprite Sheet PNG** no `preview.html`.
-  2. Abra o `libresprite.exe` e importe o PNG baixado (**File → Open** ou **File → Import Sprite Sheet** informando a largura/altura de cada quadro, ex.: `64×64`).
+  2. Abra no `libresprite.exe` (**File → Open** ou **File → Import Sprite Sheet**).
 - **Fluxo via menu Scripts (opcional)**:
   - Copie `<personagem>.js` para `D:\Programas\LibreSprite\data\scripts\` e `%APPDATA%\LibreSprite\scripts\`.
-  - No LibreSprite v1.3, o menu **Scripts** fica na **barra superior principal**, ao lado de **Help** (e não dentro de `File`).
+  - No LibreSprite v1.3, o menu **Scripts** fica na **barra superior principal**, ao lado de **Help**.
